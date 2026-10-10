@@ -85,6 +85,7 @@ pub struct Configuration {
     zoom_factor: f32,
     pan_step_size: f32,
     transparency_checkerboard: bool,
+    scroll_image_navigation: bool,
     text_move_length: f32,
     input_scale: Option<f32>,
     title: Option<String>,
@@ -294,6 +295,9 @@ impl Configuration {
         }
         if let Some(v) = general.initial_tool {
             self.initial_tool = v;
+        }
+        if let Some(v) = general.scroll_image_navigation {
+            self.scroll_image_navigation = v;
         }
         if let Some(v) = general.copy_command {
             self.copy_command = Some(v);
@@ -611,6 +615,10 @@ impl Configuration {
         self.initial_tool
     }
 
+    pub fn scroll_image_navigation(&self) -> bool {
+        self.scroll_image_navigation
+    }
+
     pub fn copy_command(&self) -> Option<&String> {
         self.copy_command.as_ref()
     }
@@ -893,6 +901,7 @@ impl Default for Configuration {
             zoom_factor: 1.1,
             pan_step_size: 50.,
             transparency_checkerboard: true,
+            scroll_image_navigation: false,
             text_move_length: 50.0,
             input_scale: None,
             title: None,
@@ -1071,6 +1080,7 @@ struct ConfigurationFileGeneral {
     early_exit: Option<Vec<EarlyExitTriggers>>,
     initial_tool: Option<Tools>,
     copy_command: Option<String>,
+    scroll_image_navigation: Option<bool>,
     annotation_size_factor: Option<f32>,
     save_after_copy: Option<bool>,
     auto_copy: Option<bool>,
