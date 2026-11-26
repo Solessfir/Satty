@@ -97,14 +97,13 @@ See [USAGE.md](USAGE.md) for all command line options.
 
 <!-- --8<-- [start:usage] -->
 
-This fork adds the following optional `[general]` settings:
+This fork adds the following optional `[general]` setting:
 
 ```toml
-scroll-image-navigation = true    # Plain wheel browses images in the input file's folder.
-transparency-checkerboard = false # Show the `.inner_box` CSS background-color behind transparent pixels.
+scroll-image-navigation = true # Plain wheel browses images in the input file's folder.
 ```
 
-Wheel navigation uses filename order, stops at the folder boundaries and asks before discarding annotations. To browse with keys instead, bind `next-image` and `previous-image` under `[keybinds]`, for example `"Right" = "next-image"`; they are unbound by default. Ctrl+wheel zoom and touchpad pan remain available. Save and Save As create missing directories. Turning off the transparency checkerboard tells real transparency apart from a checkerboard baked into an image: transparent pixels then show the `.inner_box` `background-color`, which `overrides.css` can set. The new settings default to upstream behavior: wheel pan and the checkerboard. One default shortcut differs from upstream: <kbd>Ctrl+Shift+C</kbd> copies an exported image path instead of the saved file path, which moved to <kbd>Ctrl+Alt+C</kbd>.
+Wheel navigation uses filename order, stops at the folder boundaries and asks before discarding annotations. To browse with keys instead, bind `next-image` and `previous-image` under `[keybinds]`, for example `"Right" = "next-image"`; they are unbound by default. Ctrl+wheel zoom and touchpad pan remain available. Save and Save As create missing directories. The new setting defaults to upstream behavior: wheel pan. One default shortcut differs from upstream: <kbd>Ctrl+Shift+C</kbd> copies an exported image path instead of the saved file path, which moved to <kbd>Ctrl+Alt+C</kbd>.
 
 Start by providing a filename or a screenshot via stdin and annotate using the available tools. Save to clipboard or file when finished. Tools and Interface have been kept simple.
 
